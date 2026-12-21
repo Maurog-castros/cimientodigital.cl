@@ -19,6 +19,15 @@ export const documentos = {
       <path d="M112 60l4 4 8-9M119 62l2 2 8-9" fill="none" stroke="#2f8fd0" strokeWidth="2" />
     </svg>
   ),
+  certificado: (
+    <svg viewBox="0 0 160 120">
+      <rect width="160" height="120" fill="#fff" /><rect x="6" y="6" width="148" height="108" fill="none" stroke="#141216" strokeWidth="3" />
+      <text x="80" y="33" textAnchor="middle" fontSize="14.5" fontWeight="800" fill="#141216">CERTIFICADO</text>
+      <path d="M34 48h92M46 59h68" stroke="#b5afa8" strokeWidth="4" />
+      <path d="M70 88l-7 20 10-4 7 7 7-7 10 4-7-20z" fill="#a8231a" /><circle cx="80" cy="83" r="15" fill="#e23b2e" />
+      <path d="M73 83l5 5 9-10" fill="none" stroke="#fff" strokeWidth="3.5" />
+    </svg>
+  ),
   planilla: (
     <svg viewBox="0 0 160 106">
       <rect width="160" height="106" fill="#fff" /><rect width="160" height="20" fill="#1f7a4d" /><rect y="20" width="26" height="86" fill="#e6ebe7" />

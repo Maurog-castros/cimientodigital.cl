@@ -2,6 +2,7 @@
 import ftplib
 import io
 import os
+import re
 import ssl
 from pathlib import Path
 from urllib.request import urlopen
@@ -12,6 +13,9 @@ domain = {"main": "cimientodigital.cl", "preview": "preview.cimientodigital.cl"}
 folder = {"main": "/public_html", "preview": "/preview.cimientodigital.cl"}[branch]
 if not all(os.environ.get(k) for k in ("DEPLOY_USER", "DEPLOY_PASSWORD")):
     raise SystemExit(f"Faltan los secretos FTPS del entorno {branch}")
+correo = os.environ.get("CONTACT_EMAIL", "").strip()
+if not re.fullmatch(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", correo):
+    raise SystemExit(f"Falta CONTACT_EMAIL, o no es un correo, en el entorno {branch}")
 sha = os.environ["GITHUB_SHA"]
 root = Path("frontend/out") if Path("frontend/package.json").exists() else Path("public")
 index = root / "index.html"
@@ -66,6 +70,8 @@ with ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=30) as ftp:
                 ftp.cwd(folder)
             continue
         data = source.read_bytes()
+        if source.suffix == ".php":
+            data = data.replace(b"__CORREO_CONTACTO__", correo.encode())
         upload(path, data)
         if source.suffix in (".js", ".css", ".png"):
             verify(path, data)

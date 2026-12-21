@@ -18,6 +18,15 @@ Cada push a esas ramas inicia GitHub Actions, que compila y publica por FTPS. An
 1. Una cuenta FTPS con la raíz en la carpeta principal del hosting. El script trabaja solo en `public_html` o `preview.cimientodigital.cl`.
 2. Un archivo `.ir-target` en esa carpeta con el dominio esperado.
 3. Los secretos `DEPLOY_USER` y `DEPLOY_PASSWORD` en el entorno `main` o `preview` de GitHub.
+4. El secreto `CONTACT_EMAIL`, con el correo que recibe los mensajes del formulario. No va en el código porque el repositorio es público.
+
+## Contacto
+
+`/contacto/` envía el formulario a `frontend/public/contacto/enviar.php`, que usa `mail()` del hosting. `next dev` no ejecuta PHP: para probar el envío hay que compilar y servir `frontend/out/` con PHP.
+
+## Logo
+
+`frontend/public/` tiene `logo.svg`, `logo-blanco.svg` (para fondos oscuros) y `logo.png`. El ícono del navegador es `frontend/app/icon.svg`.
 
 A diferencia del original, no usa una aplicación Node en el hosting ni comprueba `/health`.
 

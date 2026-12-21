@@ -1,0 +1,24 @@
+.contacto { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; padding: clamp(2.5rem, 6vw, 5.5rem) var(--lado) clamp(4rem, 8vw, 7rem); }
+.contacto h1 { font-size: clamp(2.5rem, 5.4vw, 4.75rem); line-height: 1; letter-spacing: -0.05em; }
+.contacto .intro p { margin-top: 1.5rem; max-width: 38ch; font-size: 1.1875rem; }
+.intro a { color: inherit; font-weight: 700; text-decoration-color: var(--rojo); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+.numero { white-space: nowrap; }
+
+.formulario { display: grid; padding-top: 1.5rem; border-top: 3px solid var(--tinta); }
+.formulario label { margin-bottom: 0.4rem; font-weight: 700; }
+.formulario label span { color: var(--suave); font-weight: 400; }
+.formulario :is(input, textarea) { width: 100%; min-height: 52px; margin-bottom: 1.25rem; padding: 0.7rem 0.9rem; border: 2px solid var(--tinta); border-radius: 0; background: #fff; color: inherit; font: inherit; }
+.formulario textarea { margin-bottom: 0.5rem; resize: vertical; }
+.formulario :is(input, textarea):focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px; }
+.aviso { color: var(--suave); font-size: 0.9375rem; }
+.trampa { position: absolute; left: -9999px; }
+.formulario .error { min-height: 1.55em; margin: 0.75rem 0; color: #b3261b; font-weight: 700; }
+.formulario button { min-height: 60px; padding: 0.75rem 1.75rem; border: 0; background: #cf2e22; color: #fff; font: inherit; font-size: 1.125rem; font-weight: 700; cursor: pointer; }
+.formulario button:hover { background: var(--tinta); }
+.formulario button:disabled { background: var(--suave); cursor: wait; }
+
+.enviado { padding: 2rem; background: var(--tinta); color: #fff; }
+.contacto .enviado p { margin-top: 1rem; font-size: 1.1875rem; }
+
+@media (max-width: 760px) { .contacto { grid-template-columns: 1fr; } }

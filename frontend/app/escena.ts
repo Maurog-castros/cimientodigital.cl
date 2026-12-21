@@ -18,10 +18,12 @@ const PI = Math.PI
 const DISTANCIA = 11
 
 const medidas: Record<Documento, [number, number]> = {
-  factura: [110, 140], pedido: [150, 74], planilla: [160, 106], correo: [140, 92], boleta: [74, 142], nota: [100, 100],
+  factura: [110, 140], pedido: [150, 74], planilla: [160, 106], correo: [140, 92], boleta: [74, 142], nota: [100, 100], certificado: [160, 120],
 }
 const tipos = Object.keys(medidas) as Documento[]
-const tipoDe = (i: number) => tipos[i % tipos.length]
+// El certificado aparece solo en su lámina, no entre los papeles sueltos.
+const sueltos = tipos.filter((t) => t !== 'certificado')
+const tipoDe = (i: number) => sueltos[i % sueltos.length]
 const azar = (i: number, k: number) => {
   const n = Math.sin(i * 127.1 + k * 311.7) * 43758.5453
   return n - Math.floor(n)
@@ -48,6 +50,41 @@ const remolino: Formacion = {
         w * escala, h * escala, 0.1 + azar(i, 6) * 0.16, 0, 1,
       ],
     }
+  },
+}
+
+// Catorce bloques, uno por módulo, forman el cimiento que sostiene el certificado.
+const HILADAS = [5, 5, 4]
+const cimiento: Formacion = {
+  caja: [6.3, 5.9],
+  giro: [0.24, -0.42],
+  niebla: 0.02,
+  fondo: rgb('#dcd6ce'),
+  papel: (i, t) => {
+    if (i > 83) {
+      return {
+        doc: 'certificado',
+        pose: [0, 1.62 + Math.sin(t * 1.2) * 0.07, 0, 0, Math.sin(t * 0.6) * 0.16, 0, 3.1, 2.33, 0.02, 0, i > 84 ? 1 : 0],
+      }
+    }
+    let lugar = Math.floor(i / 6)
+    const bloque = lugar
+    let hilada = 0
+    while (lugar >= HILADAS[hilada]) lugar -= HILADAS[hilada++]
+    const x = (lugar - (HILADAS[hilada] - 1) / 2) * 1.06
+    const y = -2.3 + hilada * 0.96
+    const [m, a] = [0.5, 0.45] // mitad del ancho y del alto
+    const rojo = bloque % 4 === 1 ? 1 : 0
+    const caras: Pose[] = [
+      [x, y, m, 0, 0, 0, 1, 0.9, 0, rojo, 1],
+      [x, y, -m, 0, PI, 0, 1, 0.9, 0, rojo, 1],
+      [x - m, y, 0, 0, -PI / 2, 0, 1, 0.9, 0, rojo, 1],
+      [x + m, y, 0, 0, PI / 2, 0, 1, 0.9, 0, rojo, 1],
+      // La cara superior muestra el reverso liso.
+      [x, y + a, 0, PI / 2, 0, 0, 1, 1, 0, rojo, 1],
+      [x, y - a, 0, -PI / 2, 0, 0, 1, 1, 0, rojo, 1],
+    ]
+    return { doc: (['nota', 'planilla', 'factura', 'correo'] as const)[bloque % 4], pose: caras[i % 6] }
   },
 }
 
@@ -160,7 +197,7 @@ const fila: Formacion = {
   },
 }
 
-export const formaciones = { remolino, muro, pymes, pilas, fila }
+export const formaciones = { remolino, cimiento, muro, pymes, pilas, fila }
 export type NombreFormacion = keyof typeof formaciones
 
 const VERTICES = `#version 300 es

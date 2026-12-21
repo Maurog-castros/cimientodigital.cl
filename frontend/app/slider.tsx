@@ -26,6 +26,13 @@ const laminas: Lamina[] = [
     texto: 'Automatizamos con IA lo que hoy pasa entre correos, WhatsApp y Excel.',
   },
   {
+    nombre: 'Especialistas en Odoo',
+    tono: s.arena,
+    forma: 'cimiento',
+    titular: <p className={s.titular}>Tu Odoo, sobre <em>base firme.</em></p>,
+    texto: 'Somos especialistas en implementarlo y nuestras certificaciones oficiales nos respaldan.',
+  },
+  {
     nombre: 'Errores en planillas',
     tono: s.noche,
     forma: 'muro',
@@ -117,7 +124,7 @@ export default function Slider() {
     <section
       className={`${s.slider} ${laminas[actual].tono} ${pausado || retenido ? s.pausado : ''} ${animado ? s.animado : ''}`}
       aria-roledescription="carrusel"
-      aria-label="Automatización con IA"
+      aria-label="Automatización con IA y Odoo"
       onPointerOver={(e) => setRetenido(e.pointerType === 'mouse' && !!(e.target as Element).closest('[data-retiene]'))}
       onPointerLeave={() => setRetenido(false)}
       onFocus={(e) => { if (e.target.matches(':focus-visible')) setRetenido(true) }}
@@ -152,7 +159,7 @@ export default function Slider() {
       <div ref={zona} className={s.zona} aria-hidden="true" />
 
       <div className={s.pie}>
-        <a data-retiene className={s.accion} href="#contacto">Cuéntanos qué tarea te quita tiempo</a>
+        <a data-retiene className={s.accion} href="/contacto/">Cuéntanos qué tarea te quita tiempo</a>
         <div data-retiene className={s.controles}>
           <button type="button" className={s.icono} aria-label={pausado ? 'Reanudar rotación' : 'Pausar rotación'} onClick={alternar}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d={pausado ? 'M7 4l13 8-13 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z'} /></svg>

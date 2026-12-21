@@ -11,7 +11,10 @@
 .primario:hover { background: var(--tinta); }
 
 .cabecera { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 2rem; padding: 0 var(--lado); background: var(--papel); border-bottom: 1px solid var(--filete); }
-.marca { flex: none; display: grid; align-items: center; height: 76px; color: inherit; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+.marca { flex: none; display: flex; align-items: center; gap: 0.7rem; height: 76px; color: inherit; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+.marca svg { flex: none; width: 34px; height: 34px; }
+.base { fill: #cf2e22; }
+.pie .base { fill: #ed3b2b; }
 .cabecera nav { display: flex; gap: clamp(1.25rem, 2.2vw, 2rem); margin-left: auto; font-weight: 600; white-space: nowrap; }
 .cabecera nav a { display: grid; align-items: center; height: 76px; color: inherit; text-decoration: none; box-shadow: inset 0 0 var(--rojo); }
 .cabecera nav a:hover { box-shadow: inset 0 -4px var(--rojo); }
@@ -68,7 +71,6 @@
 .persona { display: grid; grid-template-columns: 2fr 3fr; gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
 .persona h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
 .persona p { max-width: 32ch; font-size: clamp(1.25rem, 2.2vw, 1.75rem); font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; }
-.persona a { display: inline-block; margin-top: 1.25rem; padding: 0.4rem 0; color: inherit; font-weight: 700; text-decoration-color: var(--rojo); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 
 .faq { display: grid; grid-template-columns: 2fr 3fr; gap: 2rem clamp(2rem, 6vw, 6rem); }
 .faq h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
@@ -100,7 +102,10 @@
   .cabecera nav { display: none; }
 }
 @media (max-width: 760px) {
-  .marca { height: 64px; font-size: 1.25rem; }
+  .marca { height: 64px; gap: 0.5rem; font-size: 1.125rem; }
+  .marca svg { width: 28px; height: 28px; }
+  .cabecera { gap: 0.75rem; }
+  .cabecera .primario { padding: 0.5rem 0.9rem; }
   .persona, .faq, .contacto, .servicios, .etapas, .problemas article { grid-template-columns: 1fr; }
   .problemas article { padding: 1.5rem 0; }
   .problemas article > * { padding: 0 0 1rem; }
