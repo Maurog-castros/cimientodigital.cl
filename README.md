@@ -1,2 +1,26 @@
 # cimientodigital.cl
-sitio web cimientodigital.cl
+
+Sitio web de cimientodigital.cl. Es una réplica del frontend de [innovacionradical.cl](https://github.com/Maurog-castros/innovacionradical.cl), hecho con Next.js y exportado como archivos estáticos.
+
+## Desarrollo
+
+Desde `frontend/`: `npm ci`, `npm run dev -- --port 3018` y `npm run build`. El resultado queda en `frontend/out/`.
+
+## Publicación
+
+| Rama | Destino |
+| --- | --- |
+| main | https://cimientodigital.cl/ |
+| preview | https://preview.cimientodigital.cl/ |
+
+Cada push a esas ramas inicia GitHub Actions, que compila y publica por FTPS. Antes del primer despliegue hace falta:
+
+1. Una cuenta FTPS con la raíz limitada a la carpeta del dominio.
+2. Un archivo `.ir-target` en esa raíz con el dominio esperado.
+3. Los secretos `DEPLOY_USER` y `DEPLOY_PASSWORD` en el entorno `main` o `preview` de GitHub.
+
+A diferencia del original, no usa una aplicación Node en el hosting ni comprueba `/health`.
+
+## Acceso de usuarios
+
+`/login` apunta a la API de innovacionradical.cl, pero todavía no funciona desde este dominio. La API solo acepta los orígenes de `ALLOWED_ORIGINS` y su cookie de sesión es `SameSite=Lax`, por lo que el navegador no la envía desde otro dominio. Hace falta publicar la API en un subdominio propio, por ejemplo `backend.cimientodigital.cl`, permitir ahí este origen y compilar con `NEXT_PUBLIC_API_URL` apuntando a esa dirección.

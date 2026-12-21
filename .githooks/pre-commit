@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -eu
+
+blocked_paths="$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)\.env($|\.)|(^|/).*\.env($|\.)' || true)"
+
+if [ -n "$blocked_paths" ]; then
+  echo "Bloqueado: no se puede commitear archivos .env"
+  echo "$blocked_paths"
+  exit 1
+fi
+
+exit 0
