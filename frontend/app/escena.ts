@@ -246,13 +246,13 @@ async function textura(gl: WebGL2RenderingContext, svg: SVGElement, [w, h]: [num
   return tex
 }
 
-export type Escena = { formar: (n: NombreFormacion) => void; detener: (si: boolean) => void; cerrar: () => void }
+export type Escena = { formar: (n: NombreFormacion) => void; detener: (si: boolean) => void; animar: () => void; cerrar: () => void }
 
 export function montarEscena(canvas: HTMLCanvasElement, zona: HTMLElement, dibujos: Record<Documento, SVGElement>, inicial: NombreFormacion): Escena | null {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true })
   const prog = gl && programa(gl)
   if (!gl || !prog) return null
-  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let reducido = matchMedia('(prefers-reduced-motion: reduce)').matches
 
   // Malla de 10 × 1 para que el papel se curve.
   const malla: number[] = []
@@ -399,6 +399,8 @@ export function montarEscena(canvas: HTMLCanvasElement, zona: HTMLElement, dibuj
       pedir()
     },
     detener(si) { quieto = si || reducido; pedir() },
+    // La persona pidió ver el movimiento aunque su sistema lo reduzca.
+    animar() { reducido = false; quieto = false; pedir() },
     cerrar() {
       cerrado = true
       cancelAnimationFrame(cuadro)

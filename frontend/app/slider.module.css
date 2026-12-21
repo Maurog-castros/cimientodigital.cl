@@ -67,8 +67,8 @@
   .slider .clave { margin-top: 0.6rem; font-size: 1rem; }
   .fuente { margin-top: 0.2rem; font-size: 0.8125rem; }
 }
-/* Con movimiento reducido, las láminas cambian sin desplazamientos. */
+/* Con movimiento reducido, las láminas cambian sin desplazamientos hasta que la persona pulsa reanudar. */
 @media (prefers-reduced-motion: reduce) {
-  .slider, .slider * { animation: none !important; transition: none !important; }
-  .pasos [aria-current='true'] b { transform: none; }
+  .slider:not(.animado), .slider:not(.animado) * { animation: none !important; transition: none !important; }
+  .slider:not(.animado) .pasos [aria-current='true'] b { transform: none; }
 }

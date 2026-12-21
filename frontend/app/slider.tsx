@@ -67,6 +67,7 @@ export default function Slider() {
   const [actual, setActual] = useState(0)
   const [pausado, setPausado] = useState(false)
   const [quieto, setQuieto] = useState(false)
+  const [animado, setAnimado] = useState(false)
   const [retenido, setRetenido] = useState(false)
   const inicio = useRef({ x: 0, y: 0 })
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -105,11 +106,16 @@ export default function Slider() {
   // Si la persona elige una lámina, la rotación se detiene para que pueda leerla.
   const elegir = (n: number) => { setPausado(true); ir(n) }
   // El botón de pausa detiene también el movimiento de los papeles.
-  const alternar = () => { setQuieto(!pausado); setPausado(!pausado) }
+  // Reanudar lo activa incluso si el sistema pide movimiento reducido.
+  const alternar = () => {
+    if (pausado) { setAnimado(true); escena.current?.animar() }
+    setQuieto(!pausado)
+    setPausado(!pausado)
+  }
 
   return (
     <section
-      className={`${s.slider} ${laminas[actual].tono} ${pausado || retenido ? s.pausado : ''}`}
+      className={`${s.slider} ${laminas[actual].tono} ${pausado || retenido ? s.pausado : ''} ${animado ? s.animado : ''}`}
       aria-roledescription="carrusel"
       aria-label="Automatización con IA"
       onPointerOver={(e) => setRetenido(e.pointerType === 'mouse' && !!(e.target as Element).closest('[data-retiene]'))}
