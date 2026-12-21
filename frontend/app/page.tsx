@@ -138,14 +138,7 @@ export default function Home() {
         <p className={s.aparte}>El consumo de IA, WhatsApp y licencias se paga aparte. Te entregamos una estimación antes de empezar.</p>
       </section>
 
-      <section className={`${s.banda} ${s.arena} ${s.persona}`}>
-        <h2>Sabes quién responde</h2>
-        <div>
-          <p>Mauro Castro dirige Cimiento Digital. Guillermo Sandoval es tu contacto durante el proyecto.</p>
-        </div>
-      </section>
-
-      <section id="preguntas" className={`${s.banda} ${s.faq}`}>
+      <section id="preguntas" className={`${s.banda} ${s.arena} ${s.faq}`}>
         <h2>Lo que conviene preguntar antes de contratar</h2>
         <div>
           {preguntas.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
