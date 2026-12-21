@@ -11,9 +11,8 @@
 .primario:hover { background: var(--tinta); }
 
 .cabecera { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 2rem; padding: 0 var(--lado); background: var(--papel); border-bottom: 1px solid var(--filete); }
-.marca { flex: none; width: 104px; height: 76px; overflow: hidden; mix-blend-mode: multiply; }
-.marca img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cabecera nav { display: flex; gap: 2rem; margin-left: auto; font-weight: 600; }
+.marca { flex: none; display: grid; align-items: center; height: 76px; color: inherit; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+.cabecera nav { display: flex; gap: clamp(1.25rem, 2.2vw, 2rem); margin-left: auto; font-weight: 600; white-space: nowrap; }
 .cabecera nav a { display: grid; align-items: center; height: 76px; color: inherit; text-decoration: none; box-shadow: inset 0 0 var(--rojo); }
 .cabecera nav a:hover { box-shadow: inset 0 -4px var(--rojo); }
 .cabecera .primario { min-height: 46px; padding: 0.5rem 1.25rem; background: none; border: 2px solid var(--tinta); color: var(--tinta); }
@@ -101,7 +100,7 @@
   .cabecera nav { display: none; }
 }
 @media (max-width: 760px) {
-  .marca { width: 84px; height: 64px; }
+  .marca { height: 64px; font-size: 1.25rem; }
   .persona, .faq, .contacto, .servicios, .etapas, .problemas article { grid-template-columns: 1fr; }
   .problemas article { padding: 1.5rem 0; }
   .problemas article > * { padding: 0 0 1rem; }

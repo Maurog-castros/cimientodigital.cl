@@ -1,7 +1,5 @@
 import { Plus_Jakarta_Sans } from 'next/font/google'
-import Image from 'next/image'
 import Link from 'next/link'
-import logo from '../../public/logo.png'
 import Consultas from './consultas'
 import Demo from './demo'
 import { documentos, type Documento } from './documentos'
@@ -87,7 +85,7 @@ export default function Home() {
   return (
     <div className={`${s.sitio} ${jakarta.className}`}>
       <header className={s.cabecera}>
-        <Link href="/" className={s.marca}><Image src={logo} alt="Innovación Radical" priority /></Link>
+        <Link href="/" className={s.marca}>Cimiento Digital</Link>
         <nav aria-label="Principal">
           <a href="#problemas">Qué resolvemos</a>
           <a href="#servicios">Servicios</a>
@@ -163,7 +161,7 @@ export default function Home() {
         <section className={`${s.banda} ${s.arena} ${s.persona}`}>
           <h2>Sabes quién responde</h2>
           <div>
-            <p>Mauro Castro dirige Innovación Radical. Guillermo Sandoval es tu contacto durante el proyecto.</p>
+            <p>Mauro Castro dirige Cimiento Digital. Guillermo Sandoval es tu contacto durante el proyecto.</p>
             <a href={LINKEDIN} target="_blank" rel="noopener">Ver el LinkedIn de Guillermo</a>
           </div>
         </section>
@@ -186,7 +184,7 @@ export default function Home() {
       </main>
 
       <footer className={s.pie}>
-        <p>Innovación Radical SpA, Chile</p>
+        <p>Cimiento Digital, Chile</p>
         <a href={LOGIN}>Iniciar sesión</a>
       </footer>
     </div>
