@@ -19,11 +19,11 @@ type Lamina = {
 
 const laminas: Lamina[] = [
   {
-    nombre: 'Deja de copiar datos a mano',
+    nombre: 'Toda tu empresa en un solo ERP',
     tono: s.rojo,
     forma: 'remolino',
-    titular: <h1 className={s.titular}>Deja de copiar datos a mano.</h1>,
-    texto: 'Automatizamos con IA lo que hoy pasa entre correos, WhatsApp y Excel.',
+    titular: <h1 className={s.titular}>Toda tu empresa en un solo ERP.</h1>,
+    texto: 'Ventas, inventario y contabilidad conectados en Odoo, sin planillas sueltas.',
   },
   {
     nombre: 'Especialistas en Odoo',
