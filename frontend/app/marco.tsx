@@ -11,15 +11,11 @@ const LOGIN = process.env.GITHUB_REF_NAME === 'main' ? '/login/index.html' : '/l
 export const WHATSAPP = 'https://wa.me/56920543893?text=' +
   encodeURIComponent('Hola, quiero conversar sobre una tarea que hoy hacemos a mano: ')
 
-// Una C apoyada sobre su cimiento, con un píxel. Las versiones con texto están en public/logo*.svg.
-function Marca() {
+// Un brote sobre su cimiento. En fondos oscuros va la versión clara.
+function Marca({ clara = false }) {
   return (
     <Link href="/" className={s.marca}>
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path fill="currentColor" d="M0 0h48v11H11v19H0z" />
-        <path className={s.base} d="M23 16h13v13H23zM0 34h48v14H0z" />
-      </svg>
-      <span>Cimiento Digital</span>
+      <img src={clara ? '/logo-blanco.svg' : '/logo.svg'} alt="Cimiento Digital" width="273" height="46" />
     </Link>
   )
 }
@@ -41,7 +37,7 @@ export default function Marco({ children }: { children: ReactNode }) {
       <main className={s.main}>{children}</main>
 
       <footer className={s.pie}>
-        <Marca />
+        <Marca clara />
         <p>Chile</p>
         <a href={LOGIN}>Iniciar sesión</a>
       </footer>

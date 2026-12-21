@@ -26,7 +26,7 @@ Cada push a esas ramas inicia GitHub Actions, que compila y publica por FTPS. An
 
 ## Logo
 
-`frontend/public/` tiene `logo.svg`, `logo-blanco.svg` (para fondos oscuros) y `logo.png`. El ícono del navegador es `frontend/app/icon.svg`.
+`frontend/public/` tiene `logo.svg`, `logo-blanco.svg` (para fondos oscuros), `logo.png`, `icono-app.png` y `perfil-redes.png` (foto de perfil). Los íconos del navegador están en `frontend/app/`: `icon.svg`, `favicon.ico` y `apple-icon.png` (iPhone).
 
 A diferencia del original, no usa una aplicación Node en el hosting ni comprueba `/health`.
 
