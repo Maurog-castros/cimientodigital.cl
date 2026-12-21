@@ -1,6 +1,6 @@
 # cimientodigital.cl
 
-Sitio web de cimientodigital.cl. Es una réplica del frontend de [innovacionradical.cl](https://github.com/Maurog-castros/innovacionradical.cl), hecho con Next.js y exportado como archivos estáticos.
+Sitio web de cimientodigital.cl. Es una réplica del frontend de, hecho con Next.js y exportado como archivos estáticos.
 
 ## Desarrollo
 
