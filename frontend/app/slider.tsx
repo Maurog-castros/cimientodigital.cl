@@ -23,7 +23,7 @@ const laminas: Lamina[] = [
     tono: s.rojo,
     forma: 'remolino',
     titular: <h1 className={s.titular}>Toda tu empresa en un solo ERP.</h1>,
-    texto: 'Ventas, inventario y contabilidad conectados en Odoo, sin planillas sueltas.',
+    texto: 'Facturas, pedidos, boletas y correos dejan de dar vueltas: en Odoo todo queda conectado.',
   },
   {
     nombre: 'Especialistas en Odoo',
@@ -33,40 +33,32 @@ const laminas: Lamina[] = [
     texto: 'Somos especialistas en implementarlo y nuestras certificaciones oficiales nos respaldan.',
   },
   {
-    nombre: 'Errores en planillas',
+    nombre: 'Adiós a las planillas',
     tono: s.noche,
     forma: 'muro',
-    cifra: '94\u202f%',
-    texto: 'de las planillas auditadas tenía errores.',
-    clave: <><b className={s.dato} />80 con errores <b />5 sin errores</>,
-    fuente: 'Panko, EuSpRIG 2015. 85 planillas de empresas',
-    url: 'https://arxiv.org/abs/1602.02601',
+    titular: <p className={s.titular}>Cada planilla es <em>un error esperando.</em></p>,
+    texto: 'En Odoo cada dato se ingresa una vez y llega solo a ventas, inventario y contabilidad.',
   },
   {
-    nombre: 'Pymes chilenas que usan IA',
+    nombre: 'Odoo módulo a módulo',
     tono: s.arena,
     forma: 'pymes',
-    cifra: '7 de 10',
-    texto: 'pymes chilenas encuestadas ya usan IA. ¿Y la tuya?',
-    fuente: 'Entel Digital y CENIA, 2025. 526 empresas de todo tamaño',
-    url: 'https://www.enteldigital.cl/blog/estudio-sobre-adopcion-de-ia-en-chile',
+    titular: <p className={s.titular}>Ordenamos tu empresa, <em>módulo a módulo.</em></p>,
+    texto: 'Partimos por lo que más te urge y sumamos compras, inventario o RR.\u00a0HH. cuando lo necesites.',
   },
   {
-    nombre: 'Productividad con IA',
+    nombre: 'Facturación electrónica',
     tono: s.noche,
     forma: 'pilas',
-    cifra: '+15\u202f%',
-    texto: 'de casos resueltos por hora cuando la IA asiste al equipo.',
-    clave: <><b />Sin IA <b className={s.dato} />Con IA</>,
-    fuente: 'Brynjolfsson, Li y Raymond, QJE 2025. 5.172 agentes de soporte',
-    url: 'https://www.nber.org/papers/w31161',
+    titular: <p className={s.titular}>Factura más, <em>en menos tiempo.</em></p>,
+    texto: 'Odoo emite facturas y boletas electrónicas para el SII directo desde la venta, sin digitar dos veces.',
   },
   {
-    nombre: 'La persona decide',
+    nombre: 'Cobranza en orden',
     tono: s.arena,
     forma: 'fila',
-    titular: <p className={s.titular}>La IA prepara. <em>Tu equipo decide.</em></p>,
-    texto: 'Cada caso llega leído y ordenado. Una persona aprueba.',
+    titular: <p className={s.titular}>Odoo ordena. <em>Tu equipo decide.</em></p>,
+    texto: 'Cada documento espera su turno: tu equipo revisa, aprueba y Odoo lo envía y registra.',
   },
 ]
 
@@ -124,7 +116,7 @@ export default function Slider() {
     <section
       className={`${s.slider} ${laminas[actual].tono} ${pausado || retenido ? s.pausado : ''} ${animado ? s.animado : ''}`}
       aria-roledescription="carrusel"
-      aria-label="Automatización con IA y Odoo"
+      aria-label="Odoo para tu empresa"
       onPointerOver={(e) => setRetenido(e.pointerType === 'mouse' && !!(e.target as Element).closest('[data-retiene]'))}
       onPointerLeave={() => setRetenido(false)}
       onFocus={(e) => { if (e.target.matches(':focus-visible')) setRetenido(true) }}
