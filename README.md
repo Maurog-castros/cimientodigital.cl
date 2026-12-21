@@ -15,9 +15,9 @@ Desde `frontend/`: `npm ci`, `npm run dev -- --port 3018` y `npm run build`. El 
 
 Cada push a esas ramas inicia GitHub Actions, que compila y publica por FTPS. Antes del primer despliegue hace falta:
 
-1. Una cuenta FTPS con la raíz limitada a la carpeta del dominio.
-2. Un archivo `.ir-target` en esa raíz con el dominio esperado.
-3. Los secretos `DEPLOY_USER` y `DEPLOY_PASSWORD` en el entorno `main` o `preview` de GitHub.
+1. Una cuenta FTPS con la raíz en la carpeta principal del hosting. El script trabaja solo en `public_html` o `preview.cimientodigital.cl`.
+2. Un archivo `.ir-target` en esa carpeta con el dominio esperado.
+3. Los secretos `FTPUSER` y `FTPPASS` en el entorno `main` o `preview` de GitHub.
 
 A diferencia del original, no usa una aplicación Node en el hosting ni comprueba `/health`.
 

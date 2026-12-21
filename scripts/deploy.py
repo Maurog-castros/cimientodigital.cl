@@ -1,4 +1,4 @@
-"""Publish static files through a branch-specific, jailed FTPS account."""
+"""Publish static files over FTPS, only inside the folder of the branch."""
 import ftplib
 import io
 import os
@@ -8,6 +8,8 @@ from urllib.request import urlopen
 
 branch = os.environ["GITHUB_REF_NAME"]
 domain = {"main": "cimientodigital.cl", "preview": "preview.cimientodigital.cl"}[branch]
+# La cuenta FTPS ve todo el hosting. El despliegue trabaja solo en esta carpeta.
+folder = {"main": "/public_html", "preview": "/preview.cimientodigital.cl"}[branch]
 if not all(os.environ.get(k) for k in ("DEPLOY_USER", "DEPLOY_PASSWORD")):
     raise SystemExit(f"Faltan los secretos FTPS del entorno {branch}")
 sha = os.environ["GITHUB_SHA"]
@@ -44,6 +46,7 @@ with ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=30) as ftp:
     ftp.connect("powercp4.zglobalhost.com")
     ftp.login(os.environ["DEPLOY_USER"], os.environ["DEPLOY_PASSWORD"])
     ftp.prot_p()
+    ftp.cwd(folder)
     # Check the account root before writing, even if credentials were exchanged.
     marker = io.BytesIO()
     ftp.retrbinary("RETR .ir-target", marker.write)
@@ -60,7 +63,7 @@ with ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=30) as ftp:
                 ftp.mkd(path)
             except ftplib.error_perm:
                 ftp.cwd(path)
-                ftp.cwd("/")
+                ftp.cwd(folder)
             continue
         data = source.read_bytes()
         upload(path, data)

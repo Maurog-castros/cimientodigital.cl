@@ -31,6 +31,6 @@ jobs:
           npm run build
       - name: Publicar y verificar por HTTPS
         env:
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+          DEPLOY_USER: ${{ secrets.FTPUSER }}
+          DEPLOY_PASSWORD: ${{ secrets.FTPPASS }}
         run: python3 scripts/deploy.py
