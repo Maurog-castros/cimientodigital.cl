@@ -1,11 +1,13 @@
 """Publish static files over FTPS, only inside the folder of the branch."""
 import ftplib
+import hashlib
 import io
 import os
 import re
 import ssl
+import time
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 branch = os.environ["GITHUB_REF_NAME"]
 domain = {"main": "cimientodigital.cl", "preview": "preview.cimientodigital.cl"}[branch]
@@ -29,11 +31,24 @@ if branch == "main" and (b"Vista previa" in html or b"Pendiente:" in html):
     raise ValueError("La portada tiene contenido sin terminar")
 
 def verify(path, data):
+    # Justo después del rename, LiteSpeed puede responder unos segundos con la copia anterior.
     url = f"https://{domain}/{path}?revision={sha}"
-    with urlopen(url, timeout=30) as response:
-        if response.read() != data:
-            raise RuntimeError(f"Contenido distinto en {domain}/{path}")
-    print("Verificado", domain, path, sha, flush=True)
+    request = Request(url, headers={"Cache-Control": "no-cache", "Pragma": "no-cache"})
+    for attempt in range(6):
+        if attempt:
+            time.sleep(2 * attempt)
+        with urlopen(request, timeout=30) as response:
+            served = response.read()
+        if served == data:
+            print("Verificado", domain, path, sha, flush=True)
+            return
+        print(
+            f"Intento {attempt + 1}: {path} sirve {len(served)} bytes "
+            f"({hashlib.sha256(served).hexdigest()[:12]}), se esperaban {len(data)} "
+            f"({hashlib.sha256(data).hexdigest()[:12]})",
+            flush=True,
+        )
+    raise RuntimeError(f"Contenido distinto en {domain}/{path}")
 
 
 def upload(path, data):
