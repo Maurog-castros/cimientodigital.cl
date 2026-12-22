@@ -2,7 +2,7 @@
 import type { Documento } from './documentos'
 
 type Vec3 = [number, number, number]
-// x, y, z, giro x, giro y, giro z, ancho, alto, curva, tinte rojo, opacidad
+// x, y, z, giro x, giro y, giro z, ancho, alto, curva, tinte, opacidad
 type Pose = number[]
 type Formacion = {
   // Ancho y alto que ocupa, en unidades de la escena.
@@ -10,6 +10,8 @@ type Formacion = {
   giro: [number, number]
   niebla: number
   fondo: Vec3
+  // Color de los papeles destacados.
+  tinte: Vec3
   papel: (i: number, t: number) => { doc?: Documento; pose: Pose }
 }
 
@@ -31,12 +33,15 @@ const azar = (i: number, k: number) => {
 const mezclar = (a: number, b: number, k: number) => a + (b - a) * k
 const limitar = (n: number) => Math.min(1, Math.max(0, n))
 const rgb = (hex: string): Vec3 => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255) as Vec3
+const MORADO = rgb('#8f6cc6')
+const DURAZNO = rgb('#ffc095')
 
 const remolino: Formacion = {
   caja: [6.6, 7.6],
   giro: [0.2, 0],
   niebla: 0.13,
-  fondo: rgb('#cf2e22'),
+  fondo: rgb('#cbb8e8'),
+  tinte: MORADO,
   papel: (i, t) => {
     const altura = azar(i, 1)
     const radio = 0.5 + altura * 2.3 + azar(i, 2) * 1.2
@@ -59,7 +64,8 @@ const cimiento: Formacion = {
   caja: [6.3, 5.9],
   giro: [0.24, -0.42],
   niebla: 0.02,
-  fondo: rgb('#dcd6ce'),
+  fondo: rgb('#fde3cf'),
+  tinte: MORADO,
   papel: (i, t) => {
     if (i > 83) {
       return {
@@ -74,15 +80,15 @@ const cimiento: Formacion = {
     const x = (lugar - (HILADAS[hilada] - 1) / 2) * 1.06
     const y = -2.3 + hilada * 0.96
     const [m, a] = [0.5, 0.45] // mitad del ancho y del alto
-    const rojo = bloque % 4 === 1 ? 1 : 0
+    const destacado = bloque % 4 === 1 ? 1 : 0
     const caras: Pose[] = [
-      [x, y, m, 0, 0, 0, 1, 0.9, 0, rojo, 1],
-      [x, y, -m, 0, PI, 0, 1, 0.9, 0, rojo, 1],
-      [x - m, y, 0, 0, -PI / 2, 0, 1, 0.9, 0, rojo, 1],
-      [x + m, y, 0, 0, PI / 2, 0, 1, 0.9, 0, rojo, 1],
+      [x, y, m, 0, 0, 0, 1, 0.9, 0, destacado, 1],
+      [x, y, -m, 0, PI, 0, 1, 0.9, 0, destacado, 1],
+      [x - m, y, 0, 0, -PI / 2, 0, 1, 0.9, 0, destacado, 1],
+      [x + m, y, 0, 0, PI / 2, 0, 1, 0.9, 0, destacado, 1],
       // La cara superior muestra el reverso liso.
-      [x, y + a, 0, PI / 2, 0, 0, 1, 1, 0, rojo, 1],
-      [x, y - a, 0, -PI / 2, 0, 0, 1, 1, 0, rojo, 1],
+      [x, y + a, 0, PI / 2, 0, 0, 1, 1, 0, destacado, 1],
+      [x, y - a, 0, -PI / 2, 0, 0, 1, 1, 0, destacado, 1],
     ]
     return { doc: (['nota', 'planilla', 'factura', 'correo'] as const)[bloque % 4], pose: caras[i % 6] }
   },
@@ -94,7 +100,8 @@ const muro: Formacion = {
   caja: [6.6, 4.9],
   giro: [0.08, -0.5],
   niebla: 0.05,
-  fondo: rgb('#141216'),
+  fondo: rgb('#3d3453'),
+  tinte: DURAZNO,
   papel: (i, t) => {
     const col = i % 5
     const fila = Math.floor(i / 5)
@@ -115,7 +122,8 @@ const pymes: Formacion = {
   caja: [7.7, 3.9],
   giro: [0.5, -0.32],
   niebla: 0.02,
-  fondo: rgb('#dcd6ce'),
+  fondo: rgb('#fde3cf'),
+  tinte: MORADO,
   papel: (i, t) => {
     const casa = Math.floor(i / 6)
     const parte = i % 6
@@ -155,7 +163,8 @@ const pilas: Formacion = {
   caja: [5, 5],
   giro: [0.3, -0.42],
   niebla: 0.02,
-  fondo: rgb('#141216'),
+  fondo: rgb('#3d3453'),
+  tinte: DURAZNO,
   papel: (i) => {
     const conIA = i >= 40
     const n = conIA ? i - 40 : i
@@ -176,7 +185,8 @@ const fila: Formacion = {
   caja: [5.4, 4.5],
   giro: [0.16, -0.55],
   niebla: 0.075,
-  fondo: rgb('#dcd6ce'),
+  fondo: rgb('#fde3cf'),
+  tinte: MORADO,
   papel: (i, t) => {
     const paso = t * 0.55
     const avance = Math.floor(paso) + limitar((paso % 1) * 2.2 - 1.2) ** 2
@@ -215,14 +225,14 @@ void main() {
 const FRAGMENTOS = `#version 300 es
 precision mediump float;
 in vec2 uv; in float luz;
-uniform sampler2D ta, tb; uniform vec4 ajuste; uniform vec3 fondo;
+uniform sampler2D ta, tb; uniform vec4 ajuste; uniform vec3 fondo, tinte;
 out vec4 color;
 void main() {
   vec4 c = mix(texture(ta, uv), texture(tb, uv), ajuste.x);
   float l = luz;
   if (!gl_FrontFacing) { c.rgb = vec3(.95, .93, .9) * c.a; l = -l; }
   float brillo = dot(c.rgb, vec3(.3, .59, .11));
-  c.rgb = mix(c.rgb, vec3(.93, .23, .17) * (.3 * c.a + .7 * brillo), ajuste.y);
+  c.rgb = mix(c.rgb, tinte * (.3 * c.a + .7 * brillo), ajuste.y);
   // Borde apenas más oscuro para distinguir hojas apiladas.
   vec2 b = min(uv, 1. - uv);
   c.rgb *= (.72 + .34 * clamp(l, 0., 1.)) * (.84 + .16 * smoothstep(0., .035, min(b.x, b.y)));
@@ -304,7 +314,7 @@ export function montarEscena(canvas: HTMLCanvasElement, zona: HTMLElement, dibuj
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
   // La tira de triángulos parte de abajo hacia arriba: su frente queda en sentido horario.
   gl.frontFace(gl.CW)
-  const u = Object.fromEntries(['giro', 'lugar', 'forma', 'vista', 'ta', 'tb', 'ajuste', 'fondo'].map((n) => [n, gl.getUniformLocation(prog, n)]))
+  const u = Object.fromEntries(['giro', 'lugar', 'forma', 'vista', 'ta', 'tb', 'ajuste', 'fondo', 'tinte'].map((n) => [n, gl.getUniformLocation(prog, n)]))
   gl.uniform1i(u.ta, 0)
   gl.uniform1i(u.tb, 1)
 
@@ -328,6 +338,8 @@ export function montarEscena(canvas: HTMLCanvasElement, zona: HTMLElement, dibuj
   let niebla = meta.niebla
   let fondoDesde = meta.fondo
   let fondo = meta.fondo
+  let tinteDesde = meta.tinte
+  let tinte = meta.tinte
   // Centro y escala de la escena en pantalla.
   let marcoDesde: Vec3 | null = null
   let marco: Vec3 | null = null
@@ -350,6 +362,7 @@ export function montarEscena(canvas: HTMLCanvasElement, zona: HTMLElement, dibuj
     giro = [mezclar(giroDesde[0], meta.giro[0], g), mezclar(giroDesde[1], meta.giro[1], g)]
     niebla = mezclar(nieblaDesde, meta.niebla, g)
     fondo = meta.fondo.map((c, k) => mezclar(fondoDesde[k], c, limitar(pasado / 0.7))) as Vec3
+    tinte = meta.tinte.map((c, k) => mezclar(tinteDesde[k], c, limitar(pasado / 0.7))) as Vec3
     puntero.sx += (puntero.x - puntero.sx) * 0.06
     puntero.sy += (puntero.y - puntero.sy) * 0.06
     const cam = camara(giro[0] + puntero.sy * 0.12, giro[1] + puntero.sx * 0.22)
@@ -371,6 +384,7 @@ export function montarEscena(canvas: HTMLCanvasElement, zona: HTMLElement, dibuj
     gl!.clear(gl!.COLOR_BUFFER_BIT)
     gl!.uniform4f(u.vista, (2 * k) / W, (2 * k) / H, (2 * cx) / W - 1, 1 - (2 * cy) / H)
     gl!.uniform3fv(u.fondo, fondo)
+    gl!.uniform3fv(u.tinte, tinte)
 
     actuales = desde.map((d, i) => {
       const e = suave(limitar((pasado - azar(i, 9) * 0.45) / duracion))
@@ -430,6 +444,7 @@ export function montarEscena(canvas: HTMLCanvasElement, zona: HTMLElement, dibuj
       giroDesde = giro
       nieblaDesde = niebla
       fondoDesde = fondo
+      tinteDesde = tinte
       marcoDesde = marco
       meta = formaciones[n]
       cambio = 0
