@@ -13,7 +13,21 @@ export const metadata = {
   robots: { index: produccion, follow: produccion },
 }
 
+// Corre antes de pintar para que no se vea un destello del otro tema.
+// Sin una elección guardada, sigue la preferencia del sistema.
+const TEMA = `(function () {
+  var t
+  try { t = localStorage.getItem('tema') } catch (e) {}
+  if (t !== 'claro' && t !== 'oscuro') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'
+  document.documentElement.dataset.tema = t
+})()`
+
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="es-CL"><body>{children}</body></html>
+  return (
+    <html lang="es-CL" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: TEMA }} /></head>
+      <body>{children}</body>
+    </html>
+  )
 }
 

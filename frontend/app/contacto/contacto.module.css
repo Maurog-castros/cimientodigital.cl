@@ -8,17 +8,17 @@
 .formulario { display: grid; padding-top: 1.5rem; border-top: 3px solid var(--tinta); }
 .formulario label { margin-bottom: 0.4rem; font-weight: 700; }
 .formulario label span { color: var(--suave); font-weight: 400; }
-.formulario :is(input, textarea) { width: 100%; min-height: 52px; margin-bottom: 1.25rem; padding: 0.7rem 0.9rem; border: 2px solid var(--tinta); border-radius: 0; background: #fff; color: inherit; font: inherit; }
+.formulario :is(input, textarea) { width: 100%; min-height: 52px; margin-bottom: 1.25rem; padding: 0.7rem 0.9rem; border: 2px solid var(--tinta); border-radius: 0; background: var(--campo); color: inherit; font: inherit; }
 .formulario textarea { margin-bottom: 0.5rem; resize: vertical; }
 .formulario :is(input, textarea):focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
 .aviso { color: var(--suave); font-size: 0.9375rem; }
 .trampa { position: absolute; left: -9999px; }
-.formulario .error { min-height: 1.55em; margin: 0.75rem 0; color: #b3261b; font-weight: 700; }
-.formulario button { min-height: 60px; padding: 0.75rem 1.75rem; border: 0; background: #6c4aa0; color: #fff; font: inherit; font-size: 1.125rem; font-weight: 700; cursor: pointer; }
-.formulario button:hover { background: var(--tinta); }
-.formulario button:disabled { background: var(--suave); cursor: wait; }
+.formulario .error { min-height: 1.55em; margin: 0.75rem 0; color: var(--error); font-weight: 700; }
+.formulario button { min-height: 60px; padding: 0.75rem 1.75rem; border: 0; background: var(--primario); color: var(--sobre-primario); font: inherit; font-size: 1.125rem; font-weight: 700; cursor: pointer; }
+.formulario button:hover { background: var(--tinta); color: var(--papel); }
+.formulario button:disabled { background: var(--suave); color: var(--papel); cursor: wait; }
 
-.enviado { padding: 2rem; background: var(--tinta); color: #fff; }
+.enviado { padding: 2rem; background: var(--tinta); color: var(--papel); }
 .contacto .enviado p { margin-top: 1rem; font-size: 1.1875rem; }
 
 @media (max-width: 760px) { .contacto { grid-template-columns: 1fr; } }

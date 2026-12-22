@@ -10,6 +10,8 @@ type Formacion = {
   giro: [number, number]
   niebla: number
   fondo: Vec3
+  // Fondo en modo oscuro; debe coincidir con slider.module.css.
+  noche: Vec3
   // Color de los papeles destacados.
   tinte: Vec3
   papel: (i: number, t: number) => { doc?: Documento; pose: Pose }
@@ -41,6 +43,7 @@ const remolino: Formacion = {
   giro: [0.2, 0],
   niebla: 0.13,
   fondo: rgb('#cbb8e8'),
+  noche: rgb('#4b3d6b'),
   tinte: MORADO,
   papel: (i, t) => {
     const altura = azar(i, 1)
@@ -65,6 +68,7 @@ const cimiento: Formacion = {
   giro: [0.24, -0.42],
   niebla: 0.02,
   fondo: rgb('#fde3cf'),
+  noche: rgb('#54405a'),
   tinte: MORADO,
   papel: (i, t) => {
     if (i > 83) {
@@ -101,6 +105,7 @@ const muro: Formacion = {
   giro: [0.08, -0.5],
   niebla: 0.05,
   fondo: rgb('#3d3453'),
+  noche: rgb('#2e2740'),
   tinte: DURAZNO,
   papel: (i, t) => {
     const col = i % 5
@@ -123,6 +128,7 @@ const pymes: Formacion = {
   giro: [0.5, -0.32],
   niebla: 0.02,
   fondo: rgb('#fde3cf'),
+  noche: rgb('#54405a'),
   tinte: MORADO,
   papel: (i, t) => {
     const casa = Math.floor(i / 6)
@@ -164,6 +170,7 @@ const pilas: Formacion = {
   giro: [0.3, -0.42],
   niebla: 0.02,
   fondo: rgb('#3d3453'),
+  noche: rgb('#2e2740'),
   tinte: DURAZNO,
   papel: (i) => {
     const conIA = i >= 40
@@ -186,6 +193,7 @@ const fila: Formacion = {
   giro: [0.16, -0.55],
   niebla: 0.075,
   fondo: rgb('#fde3cf'),
+  noche: rgb('#54405a'),
   tinte: MORADO,
   papel: (i, t) => {
     const paso = t * 0.55
@@ -325,6 +333,7 @@ export function montarEscena(canvas: HTMLCanvasElement, zona: HTMLElement, dibuj
   let previo = 0
   let cuadro = 0
   let visible = true
+  const esNoche = () => document.documentElement.dataset.tema === 'oscuro'
   let quieto = reducido
   let cerrado = false
   // Los papeles entran desde el fondo de la escena.
@@ -361,8 +370,8 @@ export function montarEscena(canvas: HTMLCanvasElement, zona: HTMLElement, dibuj
     const g = suave(limitar(pasado / duracion))
     giro = [mezclar(giroDesde[0], meta.giro[0], g), mezclar(giroDesde[1], meta.giro[1], g)]
     niebla = mezclar(nieblaDesde, meta.niebla, g)
-    fondo = meta.fondo.map((c, k) => mezclar(fondoDesde[k], c, limitar(pasado / 0.7))) as Vec3
-    tinte = meta.tinte.map((c, k) => mezclar(tinteDesde[k], c, limitar(pasado / 0.7))) as Vec3
+    fondo = (esNoche() ? meta.noche : meta.fondo).map((c, k) => mezclar(fondoDesde[k], c, limitar(pasado / 0.7))) as Vec3
+    tinte = (esNoche() ? DURAZNO : meta.tinte).map((c, k) => mezclar(tinteDesde[k], c, limitar(pasado / 0.7))) as Vec3
     puntero.sx += (puntero.x - puntero.sx) * 0.06
     puntero.sy += (puntero.y - puntero.sy) * 0.06
     const cam = camara(giro[0] + puntero.sy * 0.12, giro[1] + puntero.sx * 0.22)
@@ -432,6 +441,9 @@ export function montarEscena(canvas: HTMLCanvasElement, zona: HTMLElement, dibuj
   // Fuera de pantalla no se dibuja nada.
   const vista = new IntersectionObserver(([e]) => { visible = e.isIntersecting; pedir() })
   vista.observe(canvas)
+  // Al cambiar de tema hay que redibujar aunque la escena esté en pausa.
+  const tema = new MutationObserver(pedir)
+  tema.observe(document.documentElement, { attributeFilter: ['data-tema'] })
 
   Promise.all(tipos.map(async (t) => [t, await textura(gl, dibujos[t], medidas[t])] as const))
     .then((pares) => { texturas = Object.fromEntries(pares) as Record<Documento, WebGLTexture>; cambio = 0; pedir() })
@@ -459,6 +471,7 @@ export function montarEscena(canvas: HTMLCanvasElement, zona: HTMLElement, dibuj
       removeEventListener('pointermove', mover)
       tamano.disconnect()
       vista.disconnect()
+      tema.disconnect()
       if (texturas) Object.values(texturas).forEach((t) => gl.deleteTexture(t))
       gl.deleteProgram(prog)
     },

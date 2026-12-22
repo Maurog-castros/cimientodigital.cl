@@ -1,4 +1,19 @@
-body { margin: 0; color: #3d3453; font-family: system-ui, sans-serif; }
+/* Paleta de «Base y brote»: ciruela, crema, lila y durazno. El script de layout.tsx pone data-tema antes de pintar. */
+:root {
+  color-scheme: light;
+  --tinta: #3d3453; --papel: #fff8f0; --suave: #635a78; --acento: #7e5fb0; --morado: #7e5fb0;
+  --primario: #6c4aa0; --sobre-primario: #fff;
+  --arena: #e6dcf3; --profundo: #3d3453; --filete: #ddd3e6; --linea: #b5a6cf;
+  --tarjeta: #fff; --campo: #fff; --bandeja: #f1eaf8; --bandeja-activa: #f9f5fd; --error: #b3261b;
+}
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+  --tinta: #fff8f0; --papel: #3d3453; --suave: #cfc4e0; --acento: #cbb8e8; --morado: #cbb8e8;
+  --primario: #cbb8e8; --sobre-primario: #3d3453;
+  --arena: #4a4063; --profundo: #2e2740; --filete: #5f5480; --linea: #75689a;
+  --tarjeta: #463c5e; --campo: #2e2740; --bandeja: #392f4e; --bandeja-activa: #504569; --error: #ffb9ad;
+}
+body { margin: 0; color: var(--tinta); background: var(--papel); font-family: system-ui, sans-serif; }
 main { min-height: 100svh; display: grid; place-content: center; justify-items: center; }
 img { width: min(75vw, 55vh, 350px); height: auto; }
 h1 { margin: -0.6em 0 1em; font-size: 1.35rem; font-weight: 500; }
@@ -6,6 +21,6 @@ h1 { margin: -0.6em 0 1em; font-size: 1.35rem; font-weight: 500; }
 .login-form { display: grid; gap: 0.5rem; width: min(85vw, 20rem); }
 .login-form input, main button { font: inherit; padding: 0.65rem 0.75rem; }
 .login-form button { margin-top: 0.75rem; }
-.login-error { max-width: 20rem; min-height: 1.5em; color: #b00020; }
+.login-error { max-width: 20rem; min-height: 1.5em; color: var(--error); }
 .login-link { padding: 0.65rem 1.25rem; border: 1px solid currentColor; color: inherit; text-decoration: none; }
-.login-link:hover { color: #fff; background: #3d3453; }
+.login-link:hover { color: var(--papel); background: var(--tinta); }
