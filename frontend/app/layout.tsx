@@ -2,7 +2,7 @@ import './globals.css'
 
 const produccion = process.env.GITHUB_REF_NAME === 'main'
 const title = 'Cimiento Digital | Automatización con IA para empresas en Chile'
-const description = 'Automatizamos con IA tareas repetitivas de tu empresa, conectadas a los sistemas que ya usas. Auditoría a 12 UF + IVA e implementación básica de Odoo en 5 semanas.'
+const description = 'Automatizamos con IA tareas repetitivas de tu empresa, conectadas a los sistemas que ya usas. Implementación básica de Odoo en 5 semanas.'
 
 export const metadata = {
   metadataBase: new URL('https://cimientodigital.cl'),

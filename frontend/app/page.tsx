@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Cimiento from './cimiento'
 import Consultas from './consultas'
 import { documentos, type Documento } from './documentos'
 import Marco, { WHATSAPP } from './marco'
@@ -30,19 +31,10 @@ const problemas: { titulo: string; dibujos: Documento[]; antes: string; despues:
 
 const etapas = [
   {
-    nombre: 'Auditoría',
-    plazo: '1 semana',
-    texto: 'Elegimos qué tarea conviene automatizar primero, con tus tiempos y volúmenes.',
-    incluye: ['Mapa del proceso de un área', 'Impacto y esfuerzo de cada opción', 'Riesgos', 'Plan de implementación'],
-    fuera: 'Construir la automatización',
-    precio: '12 UF',
-    detalle: '+ IVA, precio fijo. Se descuenta completa si contratas la básica dentro de 60 días.',
-  },
-  {
     nombre: 'Implementación básica',
     plazo: '5 semanas',
     texto: 'Construimos el flujo funcionando con tus datos y lo medimos contra la forma actual.',
-    incluye: ['Compras, Ventas, Inventario y Contabilidad', 'Parametrización de la base de datos y carga de datos maestros', 'Pruebas (UAT) y capacitación a usuarios', '3 semanas de soporte post Go-Live'],
+    incluye: ['Compras, Ventas, Inventario y Contabilidad', 'Parametrización y carga de tu base de datos', 'Pruebas (UAT) y capacitación a usuarios', '3 semanas de soporte post Go-Live'],
     fuera: 'Automatizaciones ni desarrollos',
     precio: '55 a 75 UF',
     detalle: '+ IVA, según la complejidad de tus flujos. Cubre todo el servicio de implementación.',
@@ -51,19 +43,10 @@ const etapas = [
     nombre: 'Implementación personalizada',
     plazo: '8 semanas',
     texto: 'Adaptamos Odoo a tu operación, según el alcance funcional del proyecto.',
-    incluye: ['Módulos de Odoo según tu necesidad', 'Un desarrollo a medida sin costo'],
+    incluye: ['Módulos de Odoo según tu necesidad', 'Parametrización y carga de tu base de datos', 'Pruebas (UAT) y capacitación a usuarios', '4 semanas de soporte post Go-Live', 'Un desarrollo a medida sin costo'],
     fuera: 'Desarrollos adicionales. Se hacen con cotización previa',
     precio: 'Según alcance',
     detalle: '+ IVA. Depende de los módulos y del alcance del proyecto.',
-  },
-  {
-    nombre: 'Operación',
-    plazo: 'Mensual',
-    texto: 'Mantenemos el flujo en marcha y lo mejoramos después del Go-Live.',
-    incluye: ['Monitoreo y alertas', 'Correcciones', 'Hasta 3 horas de mejoras al mes', 'Documentación al día'],
-    fuera: 'Flujos nuevos sin acordar antes su alcance',
-    precio: 'Desde 6 UF al mes',
-    detalle: '+ IVA, por un flujo. Sin permanencia mínima.',
   },
 ]
 
@@ -76,10 +59,10 @@ const servicios = [
 
 const preguntas = [
   ['¿Qué pasa si la IA se equivoca?', 'Definimos qué puede hacer sola y qué necesita aprobación. Cada ejecución queda registrada para revisar qué leyó, qué propuso y quién decidió.'],
-  ['¿Tengo que cambiar mi sistema?', 'Depende de lo que uses hoy. En la auditoría vemos qué conviene pasar a Odoo y qué se puede mantener.'],
+  ['¿Tengo que cambiar mi sistema?', 'Depende de lo que uses hoy. En la primera reunión vemos qué conviene pasar a Odoo y qué se puede mantener.'],
   ['¿Usan mis datos para entrenar modelos?', 'No sin tu autorización explícita. Antes de empezar dejamos por escrito qué datos se usan, dónde se guardan y por cuánto tiempo.'],
   ['¿Sirve si solo uso WhatsApp y Excel?', 'Sí. Es un buen punto de partida si la tarea se repite y tiene reglas que tu equipo puede explicar.'],
-  ['¿Y si no conviene automatizar?', 'Te lo decimos en la auditoría, con las razones. Te quedas con el mapa del proceso.'],
+  ['¿Y si no conviene automatizar?', 'Te lo decimos en la primera reunión, con las razones.'],
 ]
 
 export default function Home() {
@@ -126,18 +109,21 @@ export default function Home() {
       </section>
 
       <section id="etapas" className={s.banda}>
-        <h2>Avanzas por etapas y puedes detenerte en cualquiera</h2>
-        <div className={s.etapas}>
-          {etapas.map((e) => (
-            <article key={e.nombre}>
-              <h3>{e.nombre}</h3>
-              <p className={s.plazo}>{e.plazo}</p>
-              <p>{e.texto}</p>
-              <ul>{e.incluye.map((i) => <li key={i}>{i}</li>)}</ul>
-              <p className={s.fuera}><strong>No incluye:</strong> {e.fuera}.</p>
-              <p className={s.precio}><strong>{e.precio}</strong>{e.detalle}</p>
-            </article>
-          ))}
+        <h2>Elige cómo implementar Odoo en tu empresa</h2>
+        <div className={s.planes}>
+          <Cimiento />
+          <div className={s.etapas}>
+            {etapas.map((e) => (
+              <article key={e.nombre}>
+                <h3>{e.nombre}</h3>
+                <p className={s.plazo}>{e.plazo}</p>
+                <p>{e.texto}</p>
+                <ul>{e.incluye.map((i) => <li key={i}>{i}</li>)}</ul>
+                <p className={s.fuera}><strong>No incluye:</strong> {e.fuera}.</p>
+                <p className={s.precio}><strong>{e.precio}</strong>{e.detalle}</p>
+              </article>
+            ))}
+          </div>
         </div>
         <p className={s.aparte}>El consumo de IA, WhatsApp y licencias se paga aparte. Te entregamos una estimación antes de empezar.</p>
       </section>

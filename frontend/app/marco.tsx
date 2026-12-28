@@ -30,7 +30,7 @@ export default function Marco({ children }: { children: ReactNode }) {
         <nav aria-label="Principal">
           <a href="/#problemas">Qué resolvemos</a>
           <a href="/#servicios">Servicios</a>
-          <a href="/#etapas">Etapas y precios</a>
+          <a href="/#etapas">Planes y precios</a>
           <a href="/#preguntas">Preguntas</a>
         </nav>
         <Tema />

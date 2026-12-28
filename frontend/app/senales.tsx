@@ -18,7 +18,7 @@ export default function Senales() {
     ? 'Marca las que ocurren en tu empresa.'
     : n === 1
       ? 'Una ya es un buen punto de partida para conversar.'
-      : `Reconoces ${n}. En la auditoría vemos cuál conviene resolver primero.`
+      : `Reconoces ${n}. En la primera reunión vemos cuál conviene resolver primero.`
 
   return (
     <div className={s.senales}>

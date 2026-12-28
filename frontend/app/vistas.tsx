@@ -9,7 +9,7 @@ const vistas = [
   ['problemas', 'Qué resolvemos'],
   ['servicios', 'Servicios'],
   ['consultas', 'Consultas'],
-  ['etapas', 'Etapas y precios'],
+  ['etapas', 'Planes y precios'],
   ['preguntas', 'Preguntas'],
   ['contacto', 'Contacto'],
 ]
