@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import Cimiento from './cimiento'
-import Consultas from './consultas'
 import { documentos, type Documento } from './documentos'
 import Marco, { WHATSAPP } from './marco'
 import Senales from './senales'
@@ -102,11 +101,6 @@ export default function Home() {
             </div>
           ))}
         </dl>
-      </section>
-
-      <section id="consultas" className={`${s.banda} ${s.oscura}`}>
-        <h2>Pregunta por tu negocio y mira de dónde sale la respuesta</h2>
-        <Consultas />
       </section>
 
       <section id="etapas" className={s.banda}>
