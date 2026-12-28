@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import Consultas from './consultas'
-import Demo from './demo'
 import { documentos, type Documento } from './documentos'
 import Marco, { WHATSAPP } from './marco'
 import Senales from './senales'
@@ -77,11 +76,6 @@ export default function Home() {
   return (
     <Marco>
       <Slider />
-
-      <section className={`${s.banda} ${s.oscura}`}>
-        <h2>Tu equipo revisa solo lo que importa</h2>
-        <Demo />
-      </section>
 
       <section className={`${s.banda} ${s.arena}`}><Senales /></section>
 
