@@ -31,6 +31,7 @@ export default function Marco({ children }: { children: ReactNode }) {
           <a href="/#problemas">Qué resolvemos</a>
           <a href="/#servicios">Servicios</a>
           <a href="/#etapas">Planes y precios</a>
+          <a href="/#soporte">Soporte</a>
           <a href="/#preguntas">Preguntas</a>
         </nav>
         <Tema />

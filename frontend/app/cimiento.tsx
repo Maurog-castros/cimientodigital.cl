@@ -10,20 +10,27 @@ const modulos = [
   ['Ventas', 163, 168],
 ] as const
 
-// Los módulos se arman sobre los datos del cliente y, al salir en vivo, crece el brote del logo.
-// Se reproduce una vez cada vez que la sección entra en pantalla.
-export default function Cimiento() {
-  const [estado, setEstado] = useState('')
+// Avisa si un dibujo está en pantalla; es null hasta que el navegador lo mide.
+export function useEnPantalla() {
   const dibujo = useRef<SVGSVGElement>(null)
+  const [visible, setVisible] = useState<boolean | null>(null)
 
   useEffect(() => {
-    const observador = new IntersectionObserver(([e]) => setEstado(e.isIntersecting ? s.armar : s.espera), { threshold: 0.4 })
+    const observador = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.4 })
     observador.observe(dibujo.current!)
     return () => observador.disconnect()
   }, [])
 
+  return [dibujo, visible] as const
+}
+
+// Los módulos se arman sobre los datos del cliente y, al salir en vivo, crece el brote del logo.
+// Se reproduce una vez cada vez que la sección entra en pantalla.
+export default function Cimiento() {
+  const [dibujo, visible] = useEnPantalla()
+
   return (
-    <svg ref={dibujo} className={`${s.cimiento} ${estado}`} viewBox="0 0 320 340" role="img" aria-label="Compras, Ventas, Inventario y Contabilidad se arman sobre tus datos hasta el Go-Live">
+    <svg ref={dibujo} className={`${s.cimiento} ${visible === null ? '' : visible ? s.armar : s.espera}`} viewBox="0 0 320 340" role="img" aria-label="Compras, Ventas, Inventario y Contabilidad se arman sobre tus datos hasta el Go-Live">
       <g className={s.base}><rect x="14" y="284" width="292" height="46" rx="6" /><text x="160" y="313">Tus datos</text></g>
       {modulos.map(([nombre, x, y]) => (
         <g key={nombre} className={s.bloque}><rect x={x} y={y} width="127" height="52" rx="4" /><text x={x + 63.5} y={y + 32}>{nombre}</text></g>

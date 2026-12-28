@@ -1,0 +1,30 @@
+.soporte { display: grid; grid-template-columns: 0.42fr 1.58fr; gap: clamp(1.5rem, 3vw, 3.5rem); align-items: center; margin-top: 2.5rem; }
+.lado { display: grid; gap: 0.6rem; }
+.lado a { justify-self: start; color: inherit; font-weight: 700; text-decoration-color: var(--primario); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.marco { overflow-x: auto; }
+.marco:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+.marco table { width: 100%; border-collapse: collapse; table-layout: fixed; line-height: 1.3; }
+.marco :is(th, td) { padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--linea); text-align: center; font-weight: 400; }
+.marco tr > :first-child { width: 25%; padding-left: 0; text-align: left; font-weight: 600; }
+.marco thead :is(th, td) { border-bottom: 3px solid var(--tinta); vertical-align: bottom; }
+.marco thead th { font-weight: 700; }
+.marco thead strong { display: block; color: var(--primario); font-size: 1.35em; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+.marco .para td { font-size: 0.875em; }
+.marco svg { display: block; width: 1.15em; height: 1.15em; margin: auto; fill: none; stroke: var(--primario); stroke-width: 4; }
+.marco td span { color: var(--suave); }
+.marco tfoot :is(th, td) { border-top: 3px solid var(--tinta); border-bottom: 0; vertical-align: top; }
+.marco tfoot strong { display: block; font-size: 1.2em; font-weight: 800; letter-spacing: -0.03em; }
+.marco small { display: block; font-size: 0.875em; font-weight: 400; color: var(--suave); }
+
+/* Ver el final de page.module.css: en escritorio cada sección ocupa una pantalla. */
+@media (min-width: 861px) and (min-height: 480px) {
+  .soporte { margin-top: clamp(0.4rem, 2svh, 2.5rem); }
+  .lado svg { max-height: 48svh; }
+  .marco :is(th, td) { padding-block: clamp(0.15rem, 0.75svh, 0.6rem); }
+}
+@media (max-width: 1080px) and (min-width: 861px) { .soporte { grid-template-columns: 0.4fr 1.6fr; gap: 1rem; } .marco table { font-size: 0.8125rem; } }
+@media (max-width: 860px) {
+  .soporte { grid-template-columns: minmax(0, 1fr); }
+  .marco table { width: 48rem; }
+  .marco tr > :first-child { position: sticky; left: 0; width: 9.5rem; padding-right: 0.6rem; background: var(--arena); }
+}

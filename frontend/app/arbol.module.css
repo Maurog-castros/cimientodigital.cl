@@ -1,0 +1,18 @@
+.arbol { display: block; width: 100%; max-width: 20rem; margin: auto; overflow: visible; }
+.arbol text { font-size: 16px; font-weight: 700; text-anchor: middle; }
+.base rect { fill: var(--primario); }
+.base text { fill: var(--sobre-primario); }
+.tronco { fill: none; stroke: var(--tinta); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1; }
+.hoja { transform-origin: 160px 0; }
+.lila { fill: #a98dd4; }
+.durazno { fill: #fbc8a2; }
+.rotulo rect { fill: var(--tinta); }
+.rotulo text { fill: var(--papel); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .espera :is(.tronco, .hoja, .rotulo) { opacity: 0; }
+  .crecer .tronco { animation: subir 3s ease-out backwards; }
+  .crecer :is(.hoja, .rotulo) { animation: brotar 0.7s cubic-bezier(0.3, 1.5, 0.6, 1) backwards; }
+}
+@keyframes subir { from { stroke-dashoffset: 1; } }
+@keyframes brotar { from { opacity: 0; transform: scale(0); } }

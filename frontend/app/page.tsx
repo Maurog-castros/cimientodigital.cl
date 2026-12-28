@@ -6,6 +6,7 @@ import Marco, { WHATSAPP } from './marco'
 import Senales from './senales'
 import Slider from './slider'
 import Vistas from './vistas'
+import Soporte from './soporte'
 import s from './page.module.css'
 
 const problemas: { titulo: string; dibujos: Documento[]; antes: string; despues: string }[] = [
@@ -128,7 +129,9 @@ export default function Home() {
         <p className={s.aparte}>El consumo de IA, WhatsApp y licencias se paga aparte. Te entregamos una estimación antes de empezar.</p>
       </section>
 
-      <section id="preguntas" className={`${s.banda} ${s.arena} ${s.faq}`}>
+      <section id="soporte" className={`${s.banda} ${s.arena}`}><Soporte /></section>
+
+      <section id="preguntas" className={`${s.banda} ${s.faq}`}>
         <h2>Lo que conviene preguntar antes de contratar</h2>
         <div>
           {preguntas.map(([q, a]) => <details key={q} name="preguntas"><summary>{q}</summary><p>{a}</p></details>)}
