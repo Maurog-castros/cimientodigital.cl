@@ -2,14 +2,14 @@ import Arbol from './arbol'
 import s from './soporte.module.css'
 
 const bolsas = [
-  { nombre: 'Inicial', horas: 4, para: 'Apps básicas, 1 a 5 usuarios', precio: '$180.000', uf: '4,39', hora: '$45.000' },
-  { nombre: 'Básica', horas: 25, para: 'Apps básicas', precio: '$875.000', uf: '21,34', hora: '$35.000' },
-  { nombre: 'Estándar', horas: 50, para: 'Apps avanzadas', precio: '$1.700.000', uf: '41,46', hora: '$34.000' },
-  { nombre: 'Avanzada', horas: 100, para: 'Apps avanzadas y desarrollos', precio: '$3.200.000', uf: '78,05', hora: '$32.000' },
-  { nombre: 'Profesional', horas: 200, para: 'Apps avanzadas y desarrollos', precio: '$6.000.000', uf: '146,34', hora: '$30.000' },
+  { nombre: 'Esencial', horas: 5, para: 'Apps básicas, 1 a 5 usuarios', precio: '$225.000', uf: '5,40', hora: '$45.000' },
+  { nombre: 'Activa', horas: 10, para: 'Apps básicas', precio: '$350.000', uf: '8,40', hora: '$35.000' },
+  { nombre: 'Continua', horas: 25, para: 'Apps avanzadas', precio: '$850.000', uf: '20,41', hora: '$34.000' },
+  { nombre: 'Evolutiva', horas: 50, para: 'Apps avanzadas y desarrollos', precio: '$1.600.000', uf: '38,41', hora: '$32.000' },
+  { nombre: 'Estratégica', horas: 100, para: 'Apps avanzadas y desarrollos', precio: '$3.000.000', uf: '72,02', hora: '$30.000' },
 ]
 
-// Cada servicio se incluye desde la bolsa indicada: 0 es Inicial, 1 es Básica y 2 es Estándar.
+// Cada servicio se incluye desde la bolsa indicada: 0 es Esencial, 1 es Activa y 2 es Continua.
 const servicios: [string, number][] = [
   ['Soporte por teléfono y correo', 0],
   ['Capacitación a usuarios', 0],
