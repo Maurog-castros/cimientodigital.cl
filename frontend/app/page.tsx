@@ -33,24 +33,33 @@ const etapas = [
     nombre: 'Auditoría',
     plazo: '1 semana',
     texto: 'Elegimos qué tarea conviene automatizar primero, con tus tiempos y volúmenes.',
-    incluye: ['Mapa del proceso de un área', 'Impacto y esfuerzo de cada opción', 'Riesgos', 'Plan del piloto'],
+    incluye: ['Mapa del proceso de un área', 'Impacto y esfuerzo de cada opción', 'Riesgos', 'Plan de implementación'],
     fuera: 'Construir la automatización',
     precio: '12 UF',
-    detalle: '+ IVA, precio fijo. Se descuenta completa si contratas el piloto dentro de 60 días.',
+    detalle: '+ IVA, precio fijo. Se descuenta completa si contratas la básica dentro de 60 días.',
   },
   {
-    nombre: 'Piloto',
-    plazo: '4 a 6 semanas',
-    texto: 'Construimos un flujo funcionando con tus datos y lo medimos contra la forma actual.',
-    incluye: ['Un flujo completo', 'Hasta dos conexiones', 'Registro de cada ejecución', 'Prueba con tu equipo'],
-    fuera: 'Reemplazar tu sistema o automatizar otras áreas',
-    precio: 'Desde 60 UF',
-    detalle: '+ IVA. El precio final se cierra por escrito después de la auditoría.',
+    nombre: 'Implementación básica',
+    plazo: '5 semanas',
+    texto: 'Construimos el flujo funcionando con tus datos y lo medimos contra la forma actual.',
+    incluye: ['Compras, Ventas, Inventario y Contabilidad', 'Parametrización de la base de datos y carga de datos maestros', 'Pruebas (UAT) y capacitación a usuarios', '3 semanas de soporte post Go-Live'],
+    fuera: 'Automatizaciones ni desarrollos',
+    precio: '55 a 75 UF',
+    detalle: '+ IVA, según la complejidad de tus flujos. Cubre todo el servicio de implementación.',
+  },
+  {
+    nombre: 'Implementación personalizada',
+    plazo: '8 semanas',
+    texto: 'Adaptamos Odoo a tu operación, según el alcance funcional del proyecto.',
+    incluye: ['Módulos de Odoo según tu necesidad', 'Un desarrollo a medida sin costo'],
+    fuera: 'Desarrollos adicionales. Se hacen con cotización previa',
+    precio: 'Según alcance',
+    detalle: '+ IVA. Depende de los módulos y del alcance del proyecto.',
   },
   {
     nombre: 'Operación',
     plazo: 'Mensual',
-    texto: 'Mantenemos el flujo en marcha y lo mejoramos cuando el piloto ya demostró su valor.',
+    texto: 'Mantenemos el flujo en marcha y lo mejoramos después del Go-Live.',
     incluye: ['Monitoreo y alertas', 'Correcciones', 'Hasta 3 horas de mejoras al mes', 'Documentación al día'],
     fuera: 'Flujos nuevos sin acordar antes su alcance',
     precio: 'Desde 6 UF al mes',
@@ -67,8 +76,8 @@ const servicios = [
 
 const preguntas = [
   ['¿Qué pasa si la IA se equivoca?', 'Definimos qué puede hacer sola y qué necesita aprobación. Cada ejecución queda registrada para revisar qué leyó, qué propuso y quién decidió.'],
-  ['¿Tengo que cambiar mi sistema?', 'No para empezar. El piloto se conecta a lo que ya usas. Si tu sistema no permite conectarse, lo sabrás en la auditoría.'],
-  ['¿Usan mis datos para entrenar modelos?', 'No sin tu autorización explícita. Antes del piloto dejamos por escrito qué datos se usan, dónde se guardan y por cuánto tiempo.'],
+  ['¿Tengo que cambiar mi sistema?', 'Depende de lo que uses hoy. En la auditoría vemos qué conviene pasar a Odoo y qué se puede mantener.'],
+  ['¿Usan mis datos para entrenar modelos?', 'No sin tu autorización explícita. Antes de empezar dejamos por escrito qué datos se usan, dónde se guardan y por cuánto tiempo.'],
   ['¿Sirve si solo uso WhatsApp y Excel?', 'Sí. Es un buen punto de partida si la tarea se repite y tiene reglas que tu equipo puede explicar.'],
   ['¿Y si no conviene automatizar?', 'Te lo decimos en la auditoría, con las razones. Te quedas con el mapa del proceso.'],
 ]
@@ -118,7 +127,6 @@ export default function Home() {
 
       <section id="etapas" className={s.banda}>
         <h2>Avanzas por etapas y puedes detenerte en cualquiera</h2>
-        <div className={s.escala} aria-hidden="true">{etapas.map((e) => <i key={e.nombre}>{e.nombre}</i>)}</div>
         <div className={s.etapas}>
           {etapas.map((e) => (
             <article key={e.nombre}>
