@@ -11,10 +11,10 @@
 .primario:hover { background: var(--tinta); color: var(--papel); }
 
 .cabecera { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 2rem; padding: 0 var(--lado); background: var(--papel); border-bottom: 1px solid var(--filete); }
-.marca { flex: none; display: flex; align-items: center; height: 76px; }
+.marca { flex: none; display: flex; align-items: center; height: calc(var(--cabecera) - 1px); }
 .marca img { display: block; width: auto; height: 40px; }
 .cabecera nav { display: flex; gap: clamp(1.25rem, 2.2vw, 2rem); margin-left: auto; font-weight: 600; white-space: nowrap; }
-.cabecera nav a { display: grid; align-items: center; height: 76px; color: inherit; text-decoration: none; box-shadow: inset 0 0 var(--acento); }
+.cabecera nav a { display: grid; align-items: center; height: calc(var(--cabecera) - 1px); color: inherit; text-decoration: none; box-shadow: inset 0 0 var(--acento); }
 .cabecera nav a:hover { box-shadow: inset 0 -4px var(--acento); }
 .cabecera .primario { min-height: 46px; padding: 0.5rem 1.25rem; background: none; border: 2px solid var(--tinta); color: var(--tinta); }
 .cabecera .primario:hover { background: var(--tinta); color: var(--papel); }
@@ -102,7 +102,6 @@
   .cabecera nav { display: none; }
 }
 @media (max-width: 760px) {
-  .marca { height: 64px; }
   .marca img { height: clamp(20px, 6.4vw, 29px); }
   .cabecera { gap: 0.5rem; }
   .tema { width: 40px; margin: 0 0 0 auto; }
@@ -118,3 +117,59 @@
   .etapas article { grid-row: auto; grid-template-rows: none; padding: 0; border: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .dibujos span { transition: none; } }
+
+/* En escritorio, cada sección de la portada ocupa una pantalla y el desplazamiento se detiene en cada una.
+   Los tamaños dependen del alto (svh) para que quepan también en notebooks. Si algo no cabe, la sección crece. */
+@media (min-width: 861px) and (min-height: 480px) {
+  :global(html):has(.banda) { scroll-snap-type: y mandatory; scroll-padding-top: var(--cabecera); }
+  .main > section { scroll-snap-align: start; scroll-margin-top: 0; }
+  .banda { --pie: 0px; display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - var(--cabecera) - var(--pie)); padding-block: clamp(0.75rem, 3svh, 4rem); font-size: clamp(0.875rem, 2.1svh, 1.125rem); line-height: 1.45; }
+  .servicios, .faq, .contacto { display: grid; align-content: center; }
+  .sitio .banda h2 { max-width: none; font-size: clamp(1.75rem, min(3.6vw, 6svh), 3.5rem); }
+  .sitio .banda h3 { font-size: clamp(1.125rem, 2.8svh, 1.5rem); }
+  .oscura h2 { margin-bottom: 0; }
+
+  .problemas { margin-top: clamp(0.75rem, 3svh, 3rem); }
+  .problemas article { grid-template-columns: clamp(9.5rem, 23svh, 13rem) 1fr 1.35fr 1.35fr; }
+  .problemas article > * { padding: clamp(0.5rem, 1.5svh, 1.5rem) 1.5rem clamp(0.5rem, 1.5svh, 1.5rem) 0; }
+  .problemas .dibujos { grid-row: auto; height: clamp(6.75rem, 20svh, 12rem); }
+  .problemas h3 { grid-column: auto; }
+  .dibujos span { width: clamp(3.75rem, 11svh, 6.75rem); }
+  .dibujos svg { max-height: clamp(5rem, 15svh, 9rem); }
+  .dibujos span:first-child { top: 0.6rem; }
+  .dibujos span:last-child { bottom: 0.6rem; left: clamp(3.5rem, 8svh, 4.25rem); }
+  .sitio .despues { padding-left: 1.5rem; font-size: 1.08em; }
+
+  .servicios p { margin-top: 1rem; font-size: 1.15em; }
+  .servicios dl > div { padding: clamp(0.5rem, 1.7svh, 1.5rem) 0; }
+  .servicios dt { font-size: clamp(1.25rem, 3.6svh, 2.125rem); }
+  .servicios dd { margin-top: 0.25rem; }
+
+  .escala { margin-top: clamp(0.75rem, 2.5svh, 2.5rem); }
+  .escala i { height: clamp(1.75rem, 5svh, 3.5rem); }
+  .etapas { margin-top: clamp(0.75rem, 2.2svh, 2rem); }
+  .etapas article { gap: clamp(0.35rem, 1.1svh, 1rem); }
+  .sitio .plazo { font-size: clamp(1.375rem, 3.8svh, 2.75rem); }
+  .etapas li { padding: clamp(0.1rem, 0.7svh, 0.55rem) 0; }
+  .precio { padding-top: clamp(0.4rem, 1.2svh, 1.25rem); }
+  .precio strong { margin-bottom: 0.15rem; font-size: clamp(1.25rem, 3.2svh, 2rem); }
+  .sitio .aparte { margin-top: clamp(0.5rem, 1.8svh, 2rem); }
+
+  .faq summary { padding: clamp(0.5rem, 1.7svh, 1.35rem) 0; font-size: 1.2em; }
+  .faq details p { padding-bottom: clamp(0.6rem, 1.7svh, 1.5rem); }
+
+  /* La última sección comparte la pantalla con el pie. */
+  .contacto { --pie: 64px; }
+  .sitio .contacto h2 { font-size: clamp(2.25rem, min(5vw, 9svh), 4.25rem); }
+  .pie { box-sizing: border-box; height: 64px; padding-block: 0; }
+}
+@media (min-width: 861px) and (max-width: 1080px) and (min-height: 480px) {
+  .banda { padding-block: 0.6rem; line-height: 1.35; }
+  .problemas article { grid-template-columns: 8.5rem 1fr 1.35fr 1.6fr; }
+  .problemas article > * { padding-right: 0.9rem; }
+  .problemas .dibujos { height: auto; align-self: stretch; }
+  .sitio .despues { padding-left: 0.9rem; font-size: 1em; }
+  .etapas article { padding-inline: 0.8rem; }
+}
+@media (min-width: 861px) and (min-height: 480px) and (max-height: 640px) { .escala { display: none; } }
+@media (prefers-reduced-motion: no-preference) { :global(html):has(.banda) { scroll-behavior: smooth; } }

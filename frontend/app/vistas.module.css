@@ -1,0 +1,12 @@
+.indice { display: none; }
+
+@media (min-width: 861px) and (min-height: 480px) {
+  .indice { position: fixed; z-index: 1; top: calc(50% + var(--cabecera) / 2); right: 8px; display: grid; justify-items: center; padding: 2px 0; border-radius: 16px; background: var(--papel); color: var(--tinta); box-shadow: 0 0 0 1px var(--filete); transform: translateY(-50%); }
+  .indice a { color: inherit; }
+  .flecha { display: grid; place-items: center; width: 30px; height: 30px; }
+  .flecha svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 3; }
+  .punto { display: grid; place-items: center; width: 30px; height: 24px; }
+  .punto i { width: 8px; height: 8px; border: 2px solid currentColor; border-radius: 50%; box-sizing: border-box; }
+  .punto:hover i { background: currentColor; }
+  .punto[aria-current] i { width: 12px; height: 12px; border-color: var(--primario); background: var(--primario); }
+}

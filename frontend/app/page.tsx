@@ -4,6 +4,7 @@ import { documentos, type Documento } from './documentos'
 import Marco, { WHATSAPP } from './marco'
 import Senales from './senales'
 import Slider from './slider'
+import Vistas from './vistas'
 import s from './page.module.css'
 
 const problemas: { titulo: string; dibujos: Documento[]; antes: string; despues: string }[] = [
@@ -75,9 +76,10 @@ const preguntas = [
 export default function Home() {
   return (
     <Marco>
+      <Vistas />
       <Slider />
 
-      <section className={`${s.banda} ${s.arena}`}><Senales /></section>
+      <section id="senales" className={`${s.banda} ${s.arena}`}><Senales /></section>
 
       <section id="problemas" className={s.banda}>
         <h2>Empieza por una tarea que tu equipo repite todos los días</h2>
@@ -109,7 +111,7 @@ export default function Home() {
         </dl>
       </section>
 
-      <section className={`${s.banda} ${s.oscura}`}>
+      <section id="consultas" className={`${s.banda} ${s.oscura}`}>
         <h2>Pregunta por tu negocio y mira de dónde sale la respuesta</h2>
         <Consultas />
       </section>
@@ -135,7 +137,7 @@ export default function Home() {
       <section id="preguntas" className={`${s.banda} ${s.arena} ${s.faq}`}>
         <h2>Lo que conviene preguntar antes de contratar</h2>
         <div>
-          {preguntas.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+          {preguntas.map(([q, a]) => <details key={q} name="preguntas"><summary>{q}</summary><p>{a}</p></details>)}
         </div>
       </section>
 

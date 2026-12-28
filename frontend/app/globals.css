@@ -13,6 +13,10 @@
   --arena: #4a4063; --profundo: #2e2740; --filete: #5f5480; --linea: #75689a;
   --tarjeta: #463c5e; --campo: #2e2740; --bandeja: #392f4e; --bandeja-activa: #504569; --error: #ffb9ad;
 }
+/* Alto de la cabecera, con su borde. */
+:root { --cabecera: 77px; }
+@media (max-width: 760px) { :root { --cabecera: 65px; } }
+@media (min-width: 861px) and (min-height: 480px) { :root { --cabecera: clamp(60px, 9svh, 77px); } }
 body { margin: 0; color: var(--tinta); background: var(--papel); font-family: system-ui, sans-serif; }
 main { min-height: 100svh; display: grid; place-content: center; justify-items: center; }
 img { width: min(75vw, 55vh, 350px); height: auto; }

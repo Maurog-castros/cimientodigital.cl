@@ -114,6 +114,7 @@ export default function Slider() {
 
   return (
     <section
+      id="inicio"
       className={`${s.slider} ${laminas[actual].tono} ${pausado || retenido ? s.pausado : ''} ${animado ? s.animado : ''}`}
       aria-roledescription="carrusel"
       aria-label="Odoo para tu empresa"
