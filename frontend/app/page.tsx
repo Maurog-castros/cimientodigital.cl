@@ -59,11 +59,11 @@ const servicios = [
 ]
 
 const preguntas = [
-  ['¿Qué pasa si la IA se equivoca?', 'Definimos qué puede hacer sola y qué necesita aprobación. Cada ejecución queda registrada para revisar qué leyó, qué propuso y quién decidió.'],
-  ['¿Tengo que cambiar mi sistema?', 'Depende de lo que uses hoy. En la primera reunión vemos qué conviene pasar a Odoo y qué se puede mantener.'],
-  ['¿Usan mis datos para entrenar modelos?', 'No sin tu autorización explícita. Antes de empezar dejamos por escrito qué datos se usan, dónde se guardan y por cuánto tiempo.'],
-  ['¿Sirve si solo uso WhatsApp y Excel?', 'Sí. Es un buen punto de partida si la tarea se repite y tiene reglas que tu equipo puede explicar.'],
-  ['¿Y si no conviene automatizar?', 'Te lo decimos en la primera reunión, con las razones.'],
+  ['¿Odoo sirve para una empresa de mi tamaño?', 'Sí. Odoo sirve desde pymes con 1 usuario hasta multinacionales con 500 o más empleados. Puedes partir con lo esencial e ir sumando módulos cuando los necesites.'],
+  ['¿Qué pasa con la información que tengo en Excel o en otro sistema?', 'La revisamos contigo, la ordenamos y cargamos los datos necesarios para partir, como clientes, productos y proveedores.'],
+  ['¿Mi equipo va a saber usarlo?', 'Capacitamos a los usuarios con los datos y procesos de tu empresa, y hacemos pruebas antes de la salida en vivo.'],
+  ['¿Tengo que detener mi operación?', 'No. Preparamos y probamos Odoo mientras sigues trabajando como hoy, y acordamos contigo la fecha del cambio.'],
+  ['¿Qué pasa después de la puesta en marcha?', 'Te acompañamos 3 semanas en la implementación básica y 4 en la personalizada. Luego puedes seguir con una bolsa de horas de soporte.'],
 ]
 
 export default function Home() {
@@ -132,7 +132,7 @@ export default function Home() {
       <section id="soporte" className={`${s.banda} ${s.arena}`}><Soporte /></section>
 
       <section id="preguntas" className={`${s.banda} ${s.faq}`}>
-        <h2>Lo que conviene preguntar antes de contratar</h2>
+        <h2>Lo que te preguntas antes de implementar Odoo</h2>
         <div>
           {preguntas.map(([q, a]) => <details key={q} name="preguntas"><summary>{q}</summary><p>{a}</p></details>)}
         </div>
