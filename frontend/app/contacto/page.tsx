@@ -1,4 +1,4 @@
-import Marco, { WHATSAPP } from '../marco'
+import Marco from '../marco'
 import Formulario from './formulario'
 import s from './contacto.module.css'
 
@@ -18,7 +18,6 @@ export default function Contacto() {
         <div className={s.intro}>
           <h1>Cuéntanos qué necesitas</h1>
           <p>Una tarea que se repite, una implementación de Odoo o un sistema que hay que conectar. Dinos qué hacen hoy y con qué herramientas.</p>
-          <p>¿Prefieres conversar? <a href={WHATSAPP} target="_blank" rel="noopener">Escríbenos por WhatsApp al <span className={s.numero}>+56 9 2054 3893</span></a></p>
         </div>
         <Formulario />
       </section>
