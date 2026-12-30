@@ -35,7 +35,7 @@ export default function Marco({ children }: { children: ReactNode }) {
           <a href="/#preguntas">Preguntas</a>
         </nav>
         <Tema />
-        <Link className={s.primario} href="/contacto/">Conversemos</Link>
+        <a className={s.primario} href="mailto:info@cimientodigital.cl?subject=Consulta%20desde%20la%20web">Conversemos</a>
       </header>
 
       <main className={s.main}>{children}</main>
